@@ -167,7 +167,7 @@ namespace SmartPodVolumeWizard
 
             if (IsConfigModified)
             {
-                var msgBoxResult = MessageBox.Show("您已修改了设置，但未保存，是否立即保存并应用？",
+                var msgBoxResult = MessageBox.Show("您已修改了设置，但未生效，是否立即重启后台服务以使修改生效？",
                     "应用设置提示", MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
                 if (msgBoxResult == MessageBoxResult.Yes)
                 {
@@ -406,6 +406,12 @@ namespace SmartPodVolumeWizard
         {
             var link = sender as Hyperlink;
             Process.Start(new ProcessStartInfo(link.NavigateUri.AbsoluteUri));
+        }
+
+        private void SetOnStartCheck_Click(object sender, RoutedEventArgs e)
+        {
+            IsConfigModified = true;
+            ConfigReadWrite.SaveConfig(WhiteListDevices, BlackListDevices);
         }
 
         private async Task BkgndProcessWatcher(CancellationToken token)

@@ -16,5 +16,6 @@ namespace SmartPodVolumeWizard
         public const string ExpectedVolume = "expected_vol"; // float
         public const string Description = "description"; // string
         public const string Mute = "mute"; // bool
+        public const string SetOnStart = "set_on_start"; // bool
     }
 }

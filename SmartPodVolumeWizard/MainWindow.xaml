@@ -82,21 +82,26 @@
             <Button x:Name="ApplyConfigBtn" DockPanel.Dock="Right" Padding="3" Content="重启服务" Width="100"
                     FontWeight="Bold" Click="ApplyConfigBtn_Click" IsEnabled="{Binding CanStartOrEndService}" />
         </DockPanel>
-        <DockPanel DockPanel.Dock="Bottom" LastChildFill="False" Margin="{StaticResource StackSpacingVert}">
-            <TextBlock VerticalAlignment="Center" Text="操作选定设备：" DockPanel.Dock="Left" />
-            <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+        <GroupBox DockPanel.Dock="Bottom" Margin="{StaticResource StackSpacingVert}" Header="操作选定设备" Padding="3">
+            <StackPanel Orientation="Horizontal">
+                <CheckBox x:Name="SetOnStartCheck" Content="程序启动时设置音量" VerticalAlignment="Center" Margin="{StaticResource StackSpacingHorz}" 
+                          IsEnabled="{Binding CanEditSetOnStart}"
+                          IsChecked="{Binding ElementName=WhiteListView, Path=SelectedItem.Value.UiDisplay_SetOnStart, Mode=TwoWay}"
+                          Click="SetOnStartCheck_Click"/>
                 <Button x:Name="MoveToTheOtherListBtn" Content="{Binding MoveToOtherListBtnText}" Width="100" Margin="{StaticResource StackSpacingHorz}" Padding="3" Click="MoveToTheOtherListBtn_Click"/>
                 <Button x:Name="ForgetDeviceBtn" Content="忘记设备" Width="100" Padding="3" Click="ForgetDeviceBtn_Click"/>
             </StackPanel>
-        </DockPanel>
+        </GroupBox>
         <TabControl DockPanel.Dock="Top" x:Name="ListViewTab" Margin="{StaticResource StackSpacingVert}" SelectedIndex="{Binding ListTabSelectedIndex}" >
             <TabItem Header="已接管设备">
-                <ListView x:Name="WhiteListView" SelectionMode="Single" ItemsSource="{Binding WhiteListDevices}" Margin="{StaticResource TabPagePadding}">
+                <ListView x:Name="WhiteListView" SelectionMode="Single" ItemsSource="{Binding WhiteListDevices}" Margin="{StaticResource TabPagePadding}"
+                          SelectedIndex="{Binding WhiteListViewSelectedIndex}">
                     <ListView.View>
                         <GridView>
-                            <GridViewColumn Header="友好名称" DisplayMemberBinding="{Binding Value.FriendlyName}" Width="auto" />
+                            <GridViewColumn Header="名称" DisplayMemberBinding="{Binding Value.FriendlyName}" Width="auto" />
                             <GridViewColumn Header="静音" DisplayMemberBinding="{Binding Value.Mute, Converter={StaticResource BoolToChineseConverter}}" Width="auto" />
                             <GridViewColumn Header="期望音量(%)" DisplayMemberBinding="{Binding Value.VolumePercent}" Width="auto" />
+                            <GridViewColumn Header="程序启动时设置音量" DisplayMemberBinding="{Binding Value.UiDisplay_SetOnStart, Converter={StaticResource BoolToChineseConverter}}" Width="auto" />
                             <GridViewColumn Header="描述" DisplayMemberBinding="{Binding Value.Description}" Width="auto" />
                             <GridViewColumn Header="MM设备ID" DisplayMemberBinding="{Binding Key}" Width="auto" />
                         </GridView>

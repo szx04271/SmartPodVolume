@@ -15,7 +15,7 @@ namespace SmartPodVolumeWizard
 
     public class ConfigReadWrite
     {
-        public class DeviceInfo
+        public class DeviceInfo : ViewModelBase
         {
             [JsonProperty(ConfKey.FriendlyName)]
             public string FriendlyName { get; set; }
@@ -28,6 +28,26 @@ namespace SmartPodVolumeWizard
 
             [JsonProperty(ConfKey.ExpectedVolume, NullValueHandling = NullValueHandling.Ignore)]
             public float? VolumePercent { get; set; }
+
+            [JsonProperty(ConfKey.SetOnStart, NullValueHandling = NullValueHandling.Ignore)]
+            public bool? SetOnStart {
+                get;
+                set;
+            }
+
+            [JsonIgnore]
+            public bool UiDisplay_SetOnStart
+            {
+                get => SetOnStart ?? false;
+                set
+                {
+                    if (SetOnStart != value)
+                    {
+                        SetOnStart = value;
+                        OnPropertyChanged(nameof(UiDisplay_SetOnStart));
+                    }
+                }
+            }
         }
 
         public const string ConfigFileName = "config.json";
@@ -71,7 +91,8 @@ namespace SmartPodVolumeWizard
                             VolumePercent = (float?)deviceJson[ConfKey.ExpectedVolume],
                             Mute = (bool?)deviceJson[ConfKey.Mute],
                             FriendlyName = (string)deviceJson[ConfKey.FriendlyName],
-                            Description = (string)deviceJson[ConfKey.Description]
+                            Description = (string)deviceJson[ConfKey.Description],
+                            SetOnStart = (bool?)deviceJson[ConfKey.SetOnStart]
                         };
                         ret.Add(item.Key, deviceInfo);
                     }

@@ -207,6 +207,7 @@ void CSmartPodVolumeDlg::OnDeviceRemoved(PDEV_BROADCAST_DEVICEINTERFACE_W devInf
 	if (!m_volumesToBeSaved.empty()) {
 		spdlog::info(L"There are {} volumes to be saved till now. Saving them all...", m_volumesToBeSaved.size());
 		SaveAllVolumes();
+		// TODO: 判断是否保存成功
 		KillTimer(AUTO_SAVE_CONFIG_TIMER_ID);
 	}
 }
@@ -290,6 +291,10 @@ CSmartPodVolumeDlg::RegisteredDevice* CSmartPodVolumeDlg::RegisterVolumeNotifica
 
 	// registration success
 
+	// 2026/07/29:
+	// 为何把“保存初始音量”放在 RegisterVolumeNotification 里？这函数从名字来看就只是“注册音量通知”而已。
+	// TODO: 或许哪天改了（注意连调用这个函数的地方一起改）。
+
 	float volume = 0;
 	BOOL mute = FALSE;
 	hr = endpointVolume->GetMasterVolumeLevelScalar(&volume);
@@ -314,7 +319,7 @@ CSmartPodVolumeDlg::RegisteredDevice* CSmartPodVolumeDlg::RegisterVolumeNotifica
 	spdlog::info(L"Successfully registered volume change notify for id={}", id.get());
 
 	m_volumesToBeSaved[callback->GetLowercaseDeviceId()] = callback->m_volumeInfo;
-	SaveAllVolumes();
+	SaveAllVolumes(); // TODO: 判断是否保存成功
 	spdlog::debug(L"saved vol {}%", callback->m_volumeInfo.volumePercent);
 	//SendMessageW(WM_REGISTERED_DEVICE_VOLUME_CHANGED, (WPARAM)&callback, 0);
 
@@ -369,6 +374,14 @@ void CSmartPodVolumeDlg::RegisterVolumeNotificationsForAllKnown() {
 				if (utils::ConfKeyizeId(connectedMmDevice.id.get()) == deviceId) {
 					// found dest device
 					// register here
+
+					// 如果设置了“软件启动时设置该设备音量为保存的预期音量”，则现在设置音量
+					auto itSetOnStart = j.find(conf_key::SET_ON_START);
+					if (itSetOnStart != j.end() && itSetOnStart->is_boolean() && itSetOnStart->get<bool>()) {
+						bool invalidConfig;
+						utils::ApplyConfiguredVolume(j, connectedMmDevice.device, invalidConfig);
+					}
+
 					auto registeredDevice = RegisterVolumeNotification(connectedMmDevice.device);
 					if (registeredDevice) {
 						spdlog::info(L"Successfully registered volume notification for mmdevice {}", connectedMmDevice.id.get());

@@ -20,6 +20,7 @@ namespace SmartPodVolumeWizard
         private DeviceMap _whiteListDevices;
         private DeviceMap _blackListDevices;
         private bool _canStartOrEndService;
+        private int _whiteListViewSelectedIndex = -1;
 
         public bool ServiceRunning
         {
@@ -43,6 +44,7 @@ namespace SmartPodVolumeWizard
                 {
                     _listTabSelectedIndex = value;
                     OnPropertyChanged();
+                    OnPropertyChanged(nameof(CanEditSetOnStart));
 
                     OnListTabSelectedIndexChanged();
                 }
@@ -124,5 +126,21 @@ namespace SmartPodVolumeWizard
                 }
             }
         }
+
+        public int WhiteListViewSelectedIndex
+        {
+            get => _whiteListViewSelectedIndex;
+            set
+            {
+                if (_whiteListViewSelectedIndex != value)
+                {
+                    _whiteListViewSelectedIndex = value;
+                    OnPropertyChanged();
+                    OnPropertyChanged(nameof(CanEditSetOnStart));
+                }
+            }
+        }
+
+        public bool CanEditSetOnStart => ListTabSelectedIndex == 0 && WhiteListViewSelectedIndex != -1;
     }
 }

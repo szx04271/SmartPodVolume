@@ -11,6 +11,7 @@ namespace conf_key {
 	inline constexpr const char* EXPECTED_VOLUME = "expected_vol"; // float
 	inline constexpr const char* DESCRIPTION = "description"; // string
 	inline constexpr const char* MUTE = "mute"; // bool
+	inline constexpr const char* SET_ON_START = "set_on_start"; // bool
 }
 
 enum CustomWindowMessages {
