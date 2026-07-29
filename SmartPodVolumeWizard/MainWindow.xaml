@@ -40,7 +40,7 @@
                  Converter="{StaticResource BoolToChineseConverter}" 
                  ConverterParameter="SmartPodVolume 设置向导 *已修改|SmartPodVolume 设置向导"/>
     </Window.Title>
-    
+
     <DockPanel Margin="5" LastChildFill="True" >
         <DockPanel DockPanel.Dock="Top" Margin="{StaticResource StackSpacingVert}" LastChildFill="False">
             <TextBlock DockPanel.Dock="Left" x:Name="BkgndServiceStatusLabel" FontWeight="Bold" HorizontalAlignment="Left" VerticalAlignment="Center">
@@ -87,7 +87,21 @@
                 <CheckBox x:Name="SetOnStartCheck" Content="程序启动时设置音量" VerticalAlignment="Center" Margin="{StaticResource StackSpacingHorz}" 
                           IsEnabled="{Binding CanEditSetOnStart}"
                           IsChecked="{Binding ElementName=WhiteListView, Path=SelectedItem.Value.UiDisplay_SetOnStart, Mode=TwoWay}"
-                          Click="SetOnStartCheck_Click"/>
+                          Click="SetOnStartCheck_Click" ToolTipService.ShowOnDisabled="True" ToolTipService.InitialShowDelay="0">
+                    <CheckBox.ToolTip>
+                        <StackPanel Orientation="Vertical" MaxWidth="500">
+                            <TextBlock FontSize="14" FontWeight="Bold">
+                                是否在程序启动时，应用上次记录的预期音量
+                            </TextBlock>
+                            <TextBlock TextWrapping="Wrap">
+                                默认情况下，程序启动时，会获取设备当前音量，并将其记录为新的预期音量。若你习惯在电脑开机前打开耳机（或耳机一直不断开）并保持本程序常驻后台、开机自启，则开机后Windows可能在本程序自启动前就将耳机音量设为100%，使本程序启动后误将100%当成你自己设置的预期音量。勾选此复选框可使程序启动时忽略当前实际音量值，重设为上次记录的音量，以解决以上问题。
+                            </TextBlock>
+                            <TextBlock TextWrapping="Wrap">
+                                简而言之，<Run Foreground="Red">若你习惯在电脑开机前打开耳机（或耳机一直不断开）并保持本程序常驻后台、开机自启，就在上方选中你的耳机，并勾选这个框。</Run>
+                            </TextBlock>
+                        </StackPanel>
+                    </CheckBox.ToolTip>
+                </CheckBox>
                 <Button x:Name="MoveToTheOtherListBtn" Content="{Binding MoveToOtherListBtnText}" Width="100" Margin="{StaticResource StackSpacingHorz}" Padding="3" Click="MoveToTheOtherListBtn_Click"/>
                 <Button x:Name="ForgetDeviceBtn" Content="忘记设备" Width="100" Padding="3" Click="ForgetDeviceBtn_Click"/>
             </StackPanel>
@@ -121,5 +135,4 @@
             </TabItem>
         </TabControl>
     </DockPanel>
-
 </Window>
