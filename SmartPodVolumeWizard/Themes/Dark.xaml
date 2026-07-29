@@ -251,6 +251,81 @@
     </Style>
 
     <!-- ============================================================ -->
+    <!-- GroupBox 暗黑样式                                            -->
+    <!-- ============================================================ -->
+    <Style TargetType="GroupBox">
+        <Setter Property="BorderBrush" Value="#555555" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Foreground" Value="White" />
+        <Setter Property="Margin" Value="5" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="GroupBox">
+                    <Grid SnapsToDevicePixels="true">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="6" />
+                            <ColumnDefinition Width="Auto" />
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="6" />
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="Auto" />
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="6" />
+                        </Grid.RowDefinitions>
+
+                        <!-- 背景和边框 -->
+                        <Border BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" 
+                                Grid.ColumnSpan="4" Grid.Row="1" Grid.RowSpan="3" 
+                                CornerRadius="3" />
+
+                        <!-- Header 区域 -->
+                        <Border x:Name="Header" Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Padding="3,1,3,0">
+                            <!-- 覆盖在边框线上的背景色，需与 Window 背景一致 -->
+                            <Border.Background>
+                                <SolidColorBrush Color="#202020" />
+                            </Border.Background>
+                            <ContentPresenter ContentSource="Header" RecognizesAccessKey="True" 
+                                              SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                        </Border>
+
+                        <!-- 内容区域 -->
+                        <ContentPresenter Grid.Column="1" Grid.ColumnSpan="2" Grid.Row="2" 
+                                          Margin="{TemplateBinding Padding}" 
+                                          SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                    </Grid>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================ -->
+    <!-- ToolTip 暗黑样式                                             -->
+    <!-- ============================================================ -->
+    <Style TargetType="ToolTip">
+        <Setter Property="Background" Value="#333333" />
+        <Setter Property="Foreground" Value="#DDDDDD" />
+        <Setter Property="BorderBrush" Value="#555555" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="8,4" />
+        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToolTip">
+                    <Border Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="2">
+                        <ContentPresenter Margin="{TemplateBinding Padding}" />
+                    </Border>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <!-- ============================================================ -->
     <!-- 极简深色滚动条样式 (无箭头按钮)                              -->
     <!-- ============================================================ -->
 
