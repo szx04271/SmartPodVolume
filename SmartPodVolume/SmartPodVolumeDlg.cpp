@@ -376,10 +376,11 @@ void CSmartPodVolumeDlg::RegisterVolumeNotificationsForAllKnown() {
 					// register here
 
 					// 如果设置了“软件启动时设置该设备音量为保存的预期音量”，则现在设置音量
-					auto itSetOnStart = j.find(conf_key::SET_ON_START);
-					if (itSetOnStart != j.end() && itSetOnStart->is_boolean() && itSetOnStart->get<bool>()) {
+					auto itSetOnStart = deviceInfo.find(conf_key::SET_ON_START);
+					if (itSetOnStart != deviceInfo.end() && itSetOnStart->is_boolean() && itSetOnStart->get<bool>()) {
 						bool invalidConfig;
-						utils::ApplyConfiguredVolume(j, connectedMmDevice.device, invalidConfig);
+						spdlog::info(L"Applying volume configured last time...");
+						utils::ApplyConfiguredVolume(deviceInfo, connectedMmDevice.device, invalidConfig);
 					}
 
 					auto registeredDevice = RegisterVolumeNotification(connectedMmDevice.device);
